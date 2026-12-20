@@ -25,10 +25,21 @@ h2:after{content:"";height:1px;background:var(--line);flex:1}
 section+section{margin-top:2.05rem}
 p{margin:.8rem 0}
 ul{list-style:none;padding:0;margin:0}
-li,article{display:grid;grid-template-columns:8.25rem 1fr;align-items:baseline;line-height:1.52;margin:.58rem 0}
+li{display:grid;grid-template-columns:8.25rem 1fr;align-items:baseline;line-height:1.52;margin:.58rem 0}
 time,.badge{font-size:.88rem;font-weight:600;letter-spacing:.015em;color:var(--accent)}
 time{font-variant-numeric:tabular-nums}
-article{color:var(--ink);font-weight:500}
+article{display:grid;grid-template-columns:32% 1fr;gap:1.3rem;align-items:center;color:var(--ink);line-height:1.45}
+article+article{margin-top:1.4rem}
+article h3{margin:.25rem 0 0;line-height:1.45}
+.role{font-size:.92em;color:#586577;font-weight:400}
+.figure{background:white;border:0;padding:0;cursor:zoom-in}
+.figure img,dialog img{width:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}
+.figure:hover,.figure:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+dialog{border:0;width:min(94vw,1250px);padding:2.5rem 1rem 1rem;border-radius:10px}
+dialog::backdrop{background:#101c2bc9}
+dialog img{max-height:76vh}
+dialog button{position:absolute;top:0;right:0;background:none;border:none;cursor:pointer;font-size:1.55rem;width:42px;height:42px;color:var(--ink)}
+@media(max-width:600px){article{grid-template-columns:1fr;gap:.6rem}.figure{width:min(100%,360px);justify-self:center}}
 h3{margin:1rem 0 0;font-size:1.03rem}h3+p{margin:.12rem 0}
 .date{font-size:.9rem;color:#586577;font-weight:400;white-space:nowrap}
 footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1rem;color:#63717d}
@@ -38,7 +49,7 @@ footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);paddi
 .links{flex-direction:row;gap:1.35rem;margin-top:1rem}}
 @media(max-width:540px){
 .layout{padding:24px 20px}img{width:82px}.identity{gap:14px}h1{font-size:1.65rem}aside p{font-size:.875rem;line-height:1.5}
-li,article{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
+li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 }
 @media print{aside{position:static}section{break-inside:avoid}.layout{padding:0}}
 </style>
@@ -63,8 +74,14 @@ li,article{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48r
 <li><time datetime="2026-08">Aug 2026</time><span>I completed my internship at Shenzhen Loop Area Institute, where I worked on KernelArena.</span></li>
 </ul></section>
 <section id="publications"><h2>Publications</h2>
-<article><span class="badge">NeurIPS 2026</span><span>CHAIN: Complementary Signed Graph Propagation for Uncertainty Quantification in Large Language Models</span></article>
-<article><span class="badge">NeurIPS 2026</span><span>Agents’ Last Exam</span></article>
+<article>
+<button class="figure" aria-label="Enlarge CHAIN figure" aria-haspopup="dialog"><img src="chain.png" alt="CHAIN pipeline from model responses to graph propagation and uncertainty scoring"></button>
+<div><span class="badge">NeurIPS 2026</span><h3>CHAIN: Complementary Signed Graph Propagation for Uncertainty Quantification in Large Language Models</h3></div>
+</article>
+<article>
+<button class="figure" aria-label="Enlarge ALE figure" aria-haspopup="dialog"><img src="ale.png" alt="Agents’ Last Exam task categories and examples of professional workflows"></button>
+<div><span class="badge">NeurIPS 2026</span><h3>Agents’ Last Exam <span class="role">(Contributor)</span></h3></div>
+</article>
 </section>
 <section id="experience"><h2>Experience</h2>
 <h3>Tongyi Lab, Alibaba</h3>
@@ -74,4 +91,16 @@ li,article{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48r
 </section>
 <footer>© 2026 Hongxing Pan</footer>
 </main></div>
+<dialog aria-label="Publication figure"><button aria-label="Close">×</button><img alt=""></dialog>
+<script>
+const preview = document.querySelector('dialog');
+document.querySelectorAll('.figure').forEach(button => {
+  button.onclick = () => {
+    const image = button.querySelector('img');
+    preview.querySelector('img').replaceWith(image.cloneNode());
+    preview.showModal();
+  };
+});
+preview.onclick = () => preview.close();
+</script>
 </body></html>
