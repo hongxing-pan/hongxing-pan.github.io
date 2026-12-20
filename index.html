@@ -54,10 +54,10 @@ footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);paddi
 li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 }
 @media print{aside{position:static}section{break-inside:avoid}.layout{padding:0}}
-.institutions{display:flex;align-items:center;gap:14px;margin-top:1.4rem}
-.institutions a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
-.institutions img{width:48px;height:48px;object-fit:contain;border-radius:0}
-.institutions .seal{object-fit:cover;object-position:2.45% 50%;border-radius:50%;width:53px;height:53px;margin:-2.5px}
+.institutions{display:flex;align-items:center;gap:10px;margin-top:1.4rem;width:100%;max-width:235px}
+.institutions a{display:flex;align-items:center;flex:0 1 42px;min-width:0;border-radius:5px}
+.institutions a:nth-child(2){flex-basis:131px}
+.institutions img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
 .institutions a:hover,.institutions a:focus-visible{outline:2px solid var(--line);outline-offset:3px}
 @media(max-width:890px){.institutions{margin-top:.85rem}}
 </style>
@@ -73,7 +73,7 @@ li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 </div>
 <div class="institutions">
 <a href="https://www.cuhk.edu.cn/en" title="CUHK-Shenzhen"><img src="cuhksz.png" alt="CUHK-Shenzhen"></a>
-<a href="https://www.berkeley.edu/" title="UC Berkeley"><img class="seal" src="berkeley.png" alt="UC Berkeley"></a>
+<a href="https://www.berkeley.edu/" title="UC Berkeley"><img src="berkeley.png" alt="UC Berkeley"></a>
 <a href="https://www.alibabagroup.com/en-US/" title="Alibaba Group"><img src="alibaba.svg" alt="Alibaba Group"></a>
 </div></aside>
 <main>
