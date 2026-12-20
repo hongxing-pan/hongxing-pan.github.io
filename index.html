@@ -7,14 +7,14 @@
 <meta name="description" content="Hongxing Pan, undergraduate at CUHK-Shenzhen and visiting student at UC Berkeley. Research interests include Efficient AI and Trustworthy AI.">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#182739;--accent:#923745;--line:#d9dfe4}
-body{margin:0;background:white;color:#344152;font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+:root{--ink:#000;--accent:#923745;--line:#d9dfe4}
+body{margin:0;background:white;color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .layout{max-width:1120px;margin:0 auto;padding:clamp(36px,5vw,76px) 38px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:clamp(45px,6vw,85px)}
 aside{align-self:start;position:sticky;top:42px}
 img{display:block;width:144px;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:9px}
 h1,h2{color:var(--ink);font:normal 1.62rem/1.22 Georgia,serif;letter-spacing:-.025em}
 h1{font-size:2.1rem;margin:1.1rem 0 .55rem}
-aside p{color:#465566;line-height:1.7;font-size:.94rem;margin:0}
+aside p{color:var(--ink);line-height:1.7;font-size:.94rem;margin:0}
 .links{display:flex;flex-direction:column;align-items:start;gap:.38rem;margin-top:1.2rem}
 .links a{display:inline-flex;gap:.6rem;align-items:center;font-size:.94rem}
 svg{width:17px;height:17px;fill:currentColor}
@@ -31,7 +31,7 @@ time{font-variant-numeric:tabular-nums}
 article{display:grid;grid-template-columns:32% 1fr;gap:1.3rem;align-items:center;color:var(--ink);line-height:1.45}
 article+article{margin-top:1.4rem}
 article h3{margin:.25rem 0 0;line-height:1.45}
-.role{font-size:.92em;color:#586577;font-weight:400}
+.role{font-size:.92em;color:var(--ink);font-weight:400}
 .figure{display:block;width:100%;min-width:0;background:white;border:0;padding:0;cursor:zoom-in}
 .figure img,dialog img{width:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}
 .figure img{aspect-ratio:2/1;object-fit:contain;object-position:center}
@@ -43,8 +43,8 @@ dialog img{max-height:76vh}
 dialog button{position:absolute;top:0;right:0;background:none;border:none;cursor:pointer;font-size:1.55rem;width:42px;height:42px;color:var(--ink)}
 @media(max-width:600px){article{grid-template-columns:1fr;gap:.6rem}.figure{width:min(100%,360px);justify-self:center}}
 h3{margin:1rem 0 0;font-size:1.03rem}h3+p{margin:.12rem 0}
-.date{font-size:.9rem;color:#586577;font-weight:400;white-space:nowrap}
-footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1rem;color:#63717d}
+.date{font-size:.9rem;color:var(--ink);font-weight:400;white-space:nowrap}
+footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--ink)}
 @media(max-width:890px){
 .layout{display:block;padding:32px 5%;max-width:760px}aside{position:static;margin-bottom:2rem}
 .identity{display:flex;align-items:center;gap:1.3rem}img{width:100px;flex:none}h1{margin:0 0 .4rem;font-size:1.95rem}
@@ -58,7 +58,8 @@ li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 .institutions a{display:block;max-width:100%;min-width:0;border-radius:3px}
 .institutions img{width:100%;height:auto;aspect-ratio:auto;border-radius:0;object-fit:contain}
 .institutions a:nth-child(1){width:206px}
-.institutions a:nth-child(2){width:160px}
+.institutions a:nth-child(2){width:160px;position:relative}
+.institutions a:nth-child(2)::after{content:"";position:absolute;inset:0 0 0 27%;pointer-events:none;-webkit-backdrop-filter:grayscale(1) contrast(2);backdrop-filter:grayscale(1) contrast(2)}
 .institutions a:nth-child(3){width:194px}
 .institutions a:nth-child(4){width:151px}
 .institutions a:hover,.institutions a:focus-visible{outline:2px solid var(--line);outline-offset:3px}
