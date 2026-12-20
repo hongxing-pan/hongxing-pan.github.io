@@ -54,6 +54,12 @@ footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);paddi
 li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 }
 @media print{aside{position:static}section{break-inside:avoid}.layout{padding:0}}
+.institutions{display:flex;align-items:center;gap:14px;margin-top:1.4rem}
+.institutions a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
+.institutions img{width:48px;height:48px;object-fit:contain;border-radius:0}
+.institutions .seal{object-fit:cover;object-position:2.45% 50%;border-radius:50%;width:53px;height:53px;margin:-2.5px}
+.institutions a:hover,.institutions a:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+@media(max-width:890px){.institutions{margin-top:.85rem}}
 </style>
 </head>
 <body id="top">
@@ -64,6 +70,11 @@ li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 <div class="links">
 <a href="mailto:124090486@link.cuhk.edu.cn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zm1 2 9 7 9-7h-3l-6 4.6L6 6z" fill-rule="evenodd"/></svg>Email</a>
 <a href="https://scholar.google.com/citations?user=uZW12jIAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9 12 3l12 6-12 6zM5 13l7 3.5 7-3.5v5q-7 5-14 0zM22 10h1v8h-1z"/></svg>Google Scholar</a>
+</div>
+<div class="institutions">
+<a href="https://www.cuhk.edu.cn/en" title="CUHK-Shenzhen"><img src="cuhksz.png" alt="CUHK-Shenzhen"></a>
+<a href="https://www.berkeley.edu/" title="UC Berkeley"><img class="seal" src="berkeley.png" alt="UC Berkeley"></a>
+<a href="https://www.alibabagroup.com/en-US/" title="Alibaba Group"><img src="alibaba.svg" alt="Alibaba Group"></a>
 </div></aside>
 <main>
 <section id="about"><h2>About me</h2>
