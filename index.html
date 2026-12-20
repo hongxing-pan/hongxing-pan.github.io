@@ -54,11 +54,12 @@ footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);paddi
 li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 }
 @media print{aside{position:static}section{break-inside:avoid}.layout{padding:0}}
-.institutions{display:grid;grid-template-columns:39fr 106fr 30fr 35fr;gap:8px;align-items:center;margin-top:1.4rem;width:100%;max-width:235px}
-.institutions a{display:flex;align-items:center;min-width:0;border-radius:4px}
-.institutions img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
-.institutions a:nth-child(2){gap:3px;color:#003262;font:20px Georgia,serif;letter-spacing:-.04em;text-decoration:none}
-.institutions a:nth-child(2) img{width:32%;border-radius:50%}
+.institutions{display:grid;grid-template-columns:repeat(3,48px);gap:12px 20px;align-items:center;margin-top:1.4rem;width:fit-content}
+.institutions a{display:flex;align-items:center;justify-content:center;height:46px;border-radius:5px}
+.institutions img{width:36px;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
+.institutions a:first-child img,.institutions a:nth-child(4) img{width:48px}
+.institutions a:nth-child(2){grid-column:span 2;gap:4px;color:#003262;font:21px Georgia,serif;letter-spacing:-.04em;text-decoration:none}
+.institutions a:nth-child(2) img{width:38px;border-radius:50%}
 .institutions a:hover,.institutions a:focus-visible{outline:2px solid var(--line);outline-offset:3px}
 @media(max-width:890px){.institutions{margin-top:.85rem}}
 .identity p{line-height:1.5;text-wrap:balance}.identity p+p{margin-top:.55rem}.identity span{white-space:nowrap}.identity .date{font-size:.91em}
@@ -78,6 +79,7 @@ li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 <a href="https://www.berkeley.edu/" title="UC Berkeley"><img src="ucseal.jpeg" alt="UC"><span>Berkeley</span></a>
 <a href="https://www.slai.edu.cn/" title="Shenzhen Loop Area Institute"><img src="slai.png" alt="Shenzhen Loop Area Institute"></a>
 <a href="https://www.alibabagroup.com/en-US/" title="Alibaba Group"><img src="alibaba.svg" alt="Alibaba Group"></a>
+<a href="https://www.bytedance.com/en/" title="ByteDance"><img src="bytedance.png" alt="ByteDance"></a>
 </div></aside>
 <main>
 <section id="about"><h2>About me</h2>
