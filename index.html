@@ -54,15 +54,17 @@ footer{font-size:.82rem;margin-top:2.2rem;border-top:1px solid var(--line);paddi
 li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 }
 @media print{aside{position:static}section{break-inside:avoid}.layout{padding:0}}
-.institutions{display:grid;grid-template-columns:repeat(3,48px);gap:12px 20px;align-items:center;margin-top:1.4rem;width:fit-content}
-.institutions a{display:flex;align-items:center;justify-content:center;height:46px;border-radius:5px}
-.institutions img{width:36px;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
-.institutions a:first-child img,.institutions a:nth-child(4) img{width:48px}
-.institutions a:nth-child(2){grid-column:span 2;gap:4px;color:#003262;font:21px Georgia,serif;letter-spacing:-.04em;text-decoration:none}
-.institutions a:nth-child(2) img{width:38px;border-radius:50%}
+.institutions{display:grid;gap:10px;margin-top:1.35rem;width:100%;max-width:230px}
+.institutions a{display:grid;grid-template-columns:38px auto;align-items:center;gap:11px;width:fit-content;color:var(--ink);font-size:.96rem;font-weight:500;line-height:1.25;border-radius:4px}
+.institutions img{justify-self:center;width:29px;height:36px;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0}
+.institutions a:first-child img,.institutions a:nth-child(4) img{width:38px}
+.institutions a:nth-child(2) img{width:33px;height:33px;border-radius:50%}
+@media(max-width:890px){.institutions{max-width:430px;grid-template-columns:repeat(2,1fr);gap:6px 12px}.institutions a{font-size:.86rem;gap:6px;grid-template-columns:32px auto}.institutions img{max-width:100%}}
+@media(max-width:375px){.institutions{grid-template-columns:1fr}}
 .institutions a:hover,.institutions a:focus-visible{outline:2px solid var(--line);outline-offset:3px}
 @media(max-width:890px){.institutions{margin-top:.85rem}}
 .identity p{line-height:1.5;text-wrap:balance}.identity p+p{margin-top:.55rem}.identity span{white-space:nowrap}.identity .date{font-size:.91em}
+@media(min-width:891px) and (max-height:760px){aside{position:static}}
 </style>
 </head>
 <body id="top">
@@ -75,11 +77,11 @@ li{grid-template-columns:1fr;gap:.12rem;margin:1rem 0}h2{font-size:1.48rem}
 <a href="https://scholar.google.com/citations?user=uZW12jIAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9 12 3l12 6-12 6zM5 13l7 3.5 7-3.5v5q-7 5-14 0zM22 10h1v8h-1z"/></svg>Google Scholar</a>
 </div>
 <div class="institutions">
-<a href="https://www.cuhk.edu.cn/en" title="CUHK-Shenzhen"><img src="cuhksz.png" alt="CUHK-Shenzhen"></a>
-<a href="https://www.berkeley.edu/" title="UC Berkeley"><img src="ucseal.jpeg" alt="UC"><span>Berkeley</span></a>
-<a href="https://www.slai.edu.cn/" title="Shenzhen Loop Area Institute"><img src="slai.png" alt="Shenzhen Loop Area Institute"></a>
-<a href="https://www.alibabagroup.com/en-US/" title="Alibaba Group"><img src="alibaba.svg" alt="Alibaba Group"></a>
-<a href="https://www.bytedance.com/en/" title="ByteDance"><img src="bytedance.png" alt="ByteDance"></a>
+<a href="https://www.cuhk.edu.cn/en" title="CUHK-Shenzhen"><img src="cuhksz.png" alt=""><span>CUHK-Shenzhen</span><span>CUHK-Shenzhen</span></a>
+<a href="https://www.berkeley.edu/" title="UC Berkeley"><img src="ucseal.jpeg" alt=""><span>UC Berkeley</span><span>UC Berkeley</span></a>
+<a href="https://www.slai.edu.cn/" title="Shenzhen Loop Area Institute"><img src="slai.png" alt=""><span>Shenzhen Loop Area Institute</span><span>Shenzhen Loop Area Institute</span></a>
+<a href="https://www.alibabagroup.com/en-US/" title="Alibaba Group"><img src="alibaba.svg" alt=""><span>Alibaba</span><span>Alibaba</span></a>
+<a href="https://www.bytedance.com/en/" title="ByteDance"><img src="bytedance.png" alt=""><span>ByteDance</span><span>ByteDance</span></a>
 </div></aside>
 <main>
 <section id="about"><h2>About me</h2>
