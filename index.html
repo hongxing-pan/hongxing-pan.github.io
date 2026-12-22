@@ -81,6 +81,24 @@ aside{width:208px}
   try {
     if (localStorage.getItem('hp:exclude-visits') === '1') return;
   } catch { return; }
+  function visit() {
+    if (document.visibilityState !== 'visible' || document.prerendering) return;
+    document.removeEventListener('visibilitychange', visit);
+    document.removeEventListener('prerenderingchange', visit);
+    if (navigator.webdriver) return;
+    try {
+      if (localStorage.getItem('hp:exclude-visits') === '1') return;
+      const stamp = new Date(Date.now()+8*3600000).toISOString().slice(0,13).replace(/[-T]/g,'');
+      for(const key of [stamp.slice(0,8),stamp]){
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/hxp_9de721ba_'+key, {
+          keepalive:true, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'
+        }).catch(()=>{});
+      }
+    } catch {}
+  }
+  document.addEventListener('visibilitychange', visit);
+  document.addEventListener('prerenderingchange', visit);
+  visit();
   window.goatcounter = {
     no_events: true,
     referrer(url) {
