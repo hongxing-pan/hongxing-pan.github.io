@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visitor preferences · Hongxing Pan</title>
+<style>
+body{margin:12vh auto;padding:0 24px;max-width:480px;font:16px/1.6 system-ui;color:#182739}h1{font:32px Georgia,serif}a{color:#1759a6}button{background:#1759a6;color:white;border:0;border-radius:6px;padding:12px 16px;font:inherit;cursor:pointer}#state{font-weight:600}small{display:block;margin:18px 0 28px;color:#485768}
+</style>
+<main>
+<h1>Visitor preferences</h1>
+<p id="state" role="status">JavaScript is disabled. Visits are not counted.</p>
+<button hidden></button>
+<small>This choice applies to this browser profile on this device. Clearing site data resets it. This settings page never records visits.</small>
+<a href="/">Return to Hongxing Pan’s homepage</a>
+</main>
+<script>
+const key='hp:exclude-visits', statusLine=document.querySelector('#state'), button=document.querySelector('button');
+function render(change=false){
+ try{
+  if(change){
+   if(localStorage.getItem(key)==='1')localStorage.removeItem(key);
+   else localStorage.setItem(key,'1');
+  }
+  const excluded=localStorage.getItem(key)==='1';
+  statusLine.textContent=excluded?'This browser is excluded from visitor statistics.':'This browser is not excluded from visitor statistics.';
+  button.textContent=excluded?'Allow counting in this browser':'Exclude this browser';
+  button.hidden=false;
+ }catch{statusLine.textContent='Storage is unavailable. Visits are not counted.';button.hidden=true}
+}
+button.onclick=()=>render(true);
+window.addEventListener('pageshow',()=>render());
+render();
+</script>
+</html>
