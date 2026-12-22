@@ -60,29 +60,40 @@ async function load(force=false){
  if(btn.disabled||document.hidden)return
  btn.disabled=true
  el('status').textContent='正在读取访问量…'
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000)
+
  try{
  const asOf=Date.now()
  const stamp=new Date(asOf+8*3600000).toISOString()
  const dates=Array.from({length:7},(_,i)=>new Date(asOf+8*3600000-(6-i)*86400000).toISOString().slice(0,10))
  const keys=dates.map(d=>d.replaceAll('-',''))
- const get=key=>read(key,controller.signal)
- const history=(!force&&historyData?.date===dates[6]&&asOf-historyData.time<900000)
-   ?historyData.values:await Promise.all(keys.slice(0,6).map(k=>k<'20261222'?undefined:get(k).catch(()=>null)))
- const [today,hour]=await Promise.all([get(keys[6]),get(keys[6]+stamp.slice(11,13)).catch(()=>null)])
+ async function get(key){
+   for(let attempt=0;attempt<2;attempt++){
+     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),attempt?14000:7000)
+     try{return await read(key,controller.signal)}
+     catch(error){if(attempt)throw error}
+     finally{clearTimeout(timer)}
+   }
+ }
+ const todayRequest=get(keys[6])
+ const hourRequest=get(keys[6]+stamp.slice(11,13)).catch(()=>null)
+ const historyRequest=(!force&&historyData?.date===dates[6]&&asOf-historyData.time<900000)
+   ?historyData.values:Promise.all(keys.slice(0,6).map(k=>k<'20261222'?undefined:get(k).catch(()=>null)))
+ const today=await todayRequest
+ el('today').textContent=today.toLocaleString('en-US')
+ el('date').textContent=dates[6].slice(5).replace('-',' / ')
+ const hour=await hourRequest
+ el('hour').textContent=hour===null?'—':hour.toLocaleString('en-US')
+ const history=await historyRequest
  const days=[...history,today]
  if(!history.includes(null))historyData={date:dates[6],time:asOf,values:history}
- el('hour').textContent=hour===null?'—':hour.toLocaleString('en-US')
  const fmt=n=>n==null?'—':n.toLocaleString('en-US')
- el('date').textContent=dates[6].slice(5).replace('-',' / ')
- el('today').textContent=fmt(days[6])
  el('prev').textContent=fmt(days[5])
  el('sum').textContent=days.includes(null)?'—':fmt(days.reduce((a,b)=>a+(b||0),0))
  const max=Math.max(1,...days.map(n=>n||0))
  el('chart').innerHTML=days.map((n,i)=>'<div class="day">'+fmt(n)+'<i style="height:'+(n==null?0:Math.max(3,n/max*118))+'px"></i>'+(i===6?'今天':dates[i].slice(5).replace('-','/'))+'</div>').join('')
  el('status').textContent=(days.includes(null)||hour===null?'部分数据暂缺 · ':'')+'读取于 '+new Date(asOf).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',second:'2-digit',hour:'2-digit',minute:'2-digit'})
  }catch{el('status').textContent=el('today').textContent==='—'?'暂时无法读取，请点右上角刷新':'刷新失败，仍显示上次数据'}
- finally{clearTimeout(timer);btn.disabled=false}
+ finally{btn.disabled=false}
 }
 load()
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
